@@ -29,7 +29,8 @@ CREATE TABLE agencia (
     email VARCHAR(100) NOT NULL,
     dataCadastro DATE,
     telefone VARCHAR(20),
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status TINYINT NOT NULL DEFAULT 1
 );
 
 -- Histórico de códigos de ativação gerados para cada agência
@@ -47,14 +48,19 @@ CREATE TABLE codigo_ativacao (
 
 CREATE TABLE tela (
 	idTela INT AUTO_INCREMENT PRIMARY KEY,
-    tela VARCHAR(13) NOT NULL UNIQUE,
+    tela VARCHAR(40) NOT NULL UNIQUE,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE cargo (
 	idCargo INT AUTO_INCREMENT PRIMARY KEY,
-    cargo VARCHAR(13) NOT NULL UNIQUE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    cargo VARCHAR(40) NOT NULL UNIQUE,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    
+    
+    idAgencia INT NOT NULL,
+    
+    FOREIGN KEY (idAgencia) REFERENCES agencia(idAgencia)
 );
 
 CREATE TABLE permissao (
@@ -85,13 +91,12 @@ CREATE TABLE usuario (
 CREATE TABLE preferencias_usuario (
 	idUsuario INT PRIMARY KEY,
     temaClaro TINYINT NOT NULL DEFAULT 1,
-    totalTuristas TINYINT NOT NULL DEFAULT 1,
-    viaAerea TINYINT NOT NULL DEFAULT 1,
-    viaTerrestre TINYINT NOT NULL DEFAULT 1,
-    viaMaritima TINYINT NOT NULL DEFAULT 1,
-    viaFluvial TINYINT NOT NULL DEFAULT 1,
-    paisesEmissores TINYINT NOT NULL DEFAULT 1,
-    receberEmail TINYINT NOT NULL DEFAULT 1,
+    evolucaoDemanda TINYINT NOT NULL DEFAULT 1,
+    mercadosDestaque TINYINT NOT NULL DEFAULT 1,
+    participacaoMercados TINYINT NOT NULL DEFAULT 1,
+    sazonalidadeTuristica TINYINT NOT NULL DEFAULT 1,
+    preferenciaTransporte TINYINT NOT NULL DEFAULT 1,
+    distribuicaoGeografica TINYINT NOT NULL DEFAULT 1,
     
     FOREIGN KEY (idUsuario) REFERENCES usuario(idusuario)
 );
@@ -206,6 +211,17 @@ CREATE TABLE log_java (
     dataHora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+ -- ---------------(IMPORTANTE) INSERT PADRÃO DE TELAS ATUAIS (IMPORTANTE)-------------- -- 
+
+INSERT INTO tela (tela) VALUES 
+('Visão Geral'),
+('Painel de Controle'),
+('Recomendações'),
+('Relatórios'),
+('Upload de Arquivos'),
+('Painel Administrativo');
+
 
 INSERT INTO agencia
 (idAgencia, nome, cnpj, email, dataCadastro, telefone)
