@@ -258,3 +258,13 @@ VALUES
 (3, 1, 1, 1, 1, 1, 1, 1),
 (4, 1, 1, 1, 1, 1, 1, 1),
 (5, 1, 1, 1, 1, 1, 1, 1);
+
+INSERT INTO permissao (idTela, idCargo)
+SELECT t.idTela, c.idCargo
+FROM cargo c
+CROSS JOIN tela t
+WHERE (c.cargo = 'Administrador' AND t.tela = 'Painel Administrativo')
+   OR (c.cargo = 'Gerente' AND t.tela <> 'Painel Administrativo')
+   OR (c.cargo = 'Analista' AND t.tela IN (
+       'Visão Geral', 'Recomendações', 'Relatórios', 'Upload de Arquivos'
+   ));
