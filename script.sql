@@ -1,5 +1,9 @@
+SET NAMES utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
 Drop DATABASE IF EXISTS traveline;
-CREATE DATABASE IF NOT EXISTS traveline;
+CREATE DATABASE IF NOT EXISTS traveline
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_0900_ai_ci;
 
 USE traveline;
 
@@ -93,6 +97,7 @@ CREATE TABLE preferencias_usuario (
     sazonalidadeTuristica TINYINT NOT NULL DEFAULT 1,
     preferenciaTransporte TINYINT NOT NULL DEFAULT 1,
     distribuicaoGeografica TINYINT NOT NULL DEFAULT 1,
+    receberEmail TINYINT NOT NULL DEFAULT 1,
     
     FOREIGN KEY (idUsuario) REFERENCES usuario(idusuario)
 );
@@ -258,7 +263,6 @@ VALUES
 (3, 1, 1, 1, 1, 1, 1, 1),
 (4, 1, 1, 1, 1, 1, 1, 1),
 (5, 1, 1, 1, 1, 1, 1, 1);
-
 INSERT INTO permissao (idTela, idCargo)
 SELECT t.idTela, c.idCargo
 FROM cargo c
