@@ -1,3 +1,4 @@
+Drop DATABASE IF EXISTS traveline;
 CREATE DATABASE IF NOT EXISTS traveline;
 
 USE traveline;
@@ -33,7 +34,6 @@ CREATE TABLE agencia (
     status TINYINT NOT NULL DEFAULT 1
 );
 
--- Histórico de códigos de ativação gerados para cada agência
 CREATE TABLE codigo_ativacao (
     idcodigo INT AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(45) NOT NULL UNIQUE,
@@ -54,12 +54,10 @@ CREATE TABLE tela (
 
 CREATE TABLE cargo (
 	idCargo INT AUTO_INCREMENT PRIMARY KEY,
-    cargo VARCHAR(40) NOT NULL UNIQUE,
+    cargo VARCHAR(40) NOT NULL,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    
-    
     idAgencia INT NOT NULL,
-    
+    CONSTRAINT uk_cargo_agencia UNIQUE (idAgencia, cargo),
     FOREIGN KEY (idAgencia) REFERENCES agencia(idAgencia)
 );
 
@@ -68,7 +66,6 @@ CREATE TABLE permissao (
     idTela INT NOT NULL,
     idCargo INT NOT NULL,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    
     FOREIGN KEY (idTela) REFERENCES tela(idTela),
     FOREIGN KEY (idCargo) REFERENCES cargo(idCargo)
 );
@@ -81,7 +78,6 @@ CREATE TABLE usuario (
     idCargo INT NOT NULL,
     idAgencia INT NOT NULL,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
     FOREIGN KEY (idAgencia)
         REFERENCES agencia(idAgencia),
     FOREIGN KEY (idCargo)
@@ -145,13 +141,10 @@ CREATE TABLE turista_por_pais_mes (
     pais_idpais INT,
     planilha_idplanilha INT,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
     FOREIGN KEY (meio_idmodal)
         REFERENCES meio(idmodal),
-
     FOREIGN KEY (pais_idpais)
         REFERENCES pais(idpais),
-
     FOREIGN KEY (planilha_idplanilha)
         REFERENCES planilha(idplanilha)
 );
@@ -164,7 +157,6 @@ CREATE TABLE relatorio (
     dataCriacao DATE,
     usuario_idusuario INT NOT NULL,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
     FOREIGN KEY (usuario_idusuario)
         REFERENCES usuario(idusuario)
 );
@@ -183,7 +175,6 @@ CREATE TABLE recomendacoes (
         REFERENCES agencia(idAgencia)
 );
 
--- Dados brutos da importação conforme o dicionário de dados
 CREATE TABLE dados_brutos_importacao (
     iddado_bruto INT AUTO_INCREMENT PRIMARY KEY,
     planilha_idplanilha INT NOT NULL,
@@ -202,7 +193,6 @@ CREATE TABLE dados_brutos_importacao (
         REFERENCES planilha(idplanilha)
 );
 
--- Logs gerados pela aplicação Java
 CREATE TABLE log_java (
     idlog INT AUTO_INCREMENT PRIMARY KEY,
     nivel VARCHAR(20),
@@ -212,7 +202,6 @@ CREATE TABLE log_java (
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
- -- ---------------(IMPORTANTE) INSERT PADRÃO DE TELAS ATUAIS (IMPORTANTE)-------------- -- 
 
 INSERT INTO tela (tela) VALUES 
 ('Visão Geral'),
@@ -240,29 +229,29 @@ VALUES
 (5, 'GLOBAL-ANTIGO', 0, '2026-09-05 09:00:00', 2),
 (6, 'MUNDO-ANTIGO', 0, '2026-09-10 09:00:00', 3);
 
-INSERT INTO cargo (cargo)
+INSERT INTO cargo (cargo, idAgencia)
 VALUES
-('Administrador'),
-('Gerente'),
-('Analista')
-ON DUPLICATE KEY UPDATE cargo = VALUES(cargo);
+('Administrador', 1), ('Gerente', 1), ('Analista', 1),
+('Administrador', 2), ('Gerente', 2), ('Analista', 2),
+('Administrador', 3), ('Gerente', 3), ('Analista', 3);
 
--- Busca os IDs para funcionar mesmo com cargos já cadastrados.
-SET @administrador = (SELECT idCargo FROM cargo WHERE cargo = 'Administrador');
-SET @gerente = (SELECT idCargo FROM cargo WHERE cargo = 'Gerente');
-SET @analista = (SELECT idCargo FROM cargo WHERE cargo = 'Analista');
+SET @administrador1 = (SELECT idCargo FROM cargo WHERE cargo = 'Administrador' AND idAgencia = 1);
+SET @analista1 = (SELECT idCargo FROM cargo WHERE cargo = 'Analista' AND idAgencia = 1);
+SET @gerente2 = (SELECT idCargo FROM cargo WHERE cargo = 'Gerente' AND idAgencia = 2);
+SET @analista2 = (SELECT idCargo FROM cargo WHERE cargo = 'Analista' AND idAgencia = 2);
+SET @administrador3 = (SELECT idCargo FROM cargo WHERE cargo = 'Administrador' AND idAgencia = 3);
 
 INSERT INTO usuario
 (idusuario, nome, email, senha, idCargo, idAgencia)
 VALUES
-(1, 'Guilherme Silva', 'guilherme@travelineturismo.com', '123456', @administrador, 1),
-(2, 'Ana Souza', 'ana@travelineturismo.com', '123456', @analista, 1),
-(3, 'Carlos Oliveira', 'carlos@globaltravel.com', '123456', @gerente, 2),
-(4, 'Mariana Costa', 'mariana@globaltravel.com', '123456', @analista, 2),
-(5, 'Pedro Santos', 'pedro@mundoviagens.com', '123456', @administrador, 3);
+(1, 'Guilherme Silva', 'guilherme@travelineturismo.com', '123456', @administrador1, 1),
+(2, 'Ana Souza', 'ana@travelineturismo.com', '123456', @analista1, 1),
+(3, 'Carlos Oliveira', 'carlos@globaltravel.com', '123456', @gerente2, 2),
+(4, 'Mariana Costa', 'mariana@globaltravel.com', '123456', @analista2, 2),
+(5, 'Pedro Santos', 'pedro@mundoviagens.com', '123456', @administrador3, 3);
 
 INSERT INTO preferencias_usuario
-(idUsuario, temaClaro, totalTuristas, viaAerea, viaTerrestre, viaMaritima, viaFluvial, paisesEmissores)
+(idUsuario, temaClaro, evolucaoDemanda, mercadosDestaque, participacaoMercados, sazonalidadeTuristica, preferenciaTransporte, distribuicaoGeografica)
 VALUES
 (1, 1, 1, 1, 1, 1, 1, 1),
 (2, 1, 1, 1, 1, 1, 1, 1),
