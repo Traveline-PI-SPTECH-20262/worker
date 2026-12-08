@@ -77,7 +77,7 @@ CREATE TABLE permissao (
 CREATE TABLE usuario (
     idusuario INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
     idCargo INT NOT NULL,
     idAgencia INT NOT NULL,
@@ -86,6 +86,7 @@ CREATE TABLE usuario (
         REFERENCES agencia(idAgencia),
     FOREIGN KEY (idCargo)
         REFERENCES cargo(idCargo)
+       
 );
 
 CREATE TABLE preferencias_usuario (
@@ -156,9 +157,9 @@ CREATE TABLE turista_por_pais_mes (
 
 CREATE TABLE relatorio (
     idrelatorio INT AUTO_INCREMENT PRIMARY KEY,
-    titulo VARCHAR(100),
-    mensagem VARCHAR(100),
-    descricao VARCHAR(100),
+    titulo VARCHAR(300),
+    mensagem VARCHAR(300),
+    descricao VARCHAR(300),
     dataCriacao DATE,
     usuario_idusuario INT NOT NULL,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
