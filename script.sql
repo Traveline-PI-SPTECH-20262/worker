@@ -253,9 +253,10 @@ VALUES
 (1, 'Guilherme Silva', 'guilherme@travelineturismo.com', '123456', @administrador1, 1),
 (2, 'Ana Souza', 'ana@travelineturismo.com', '123456', @analista1, 1),
 (3, 'Guilherme Domingues', 'guilhermesdomingues31@gmail.com', '123456', @gerente2, 2),
-(4, 'Mariana Costa', 'mariana@globaltravel.com', '123456', @analista2, 2),
-(5, 'Pedro Santos', 'pedro@mundoviagens.com', '123456', @administrador3, 3),
-(6, 'Roberto Almeida', 'guilhermesdomingues31@gmail.com', '123456', @analista1, 2);
+(4, 'Gabriel Ortiz', 'biel.marsura@gmail.com', '123456', @gerente2, 2),
+(5, 'Mariana Costa', 'mariana@globaltravel.com', '123456', @analista2, 2),
+(6, 'Pedro Santos', 'pedro@mundoviagens.com', '123456', @administrador3, 3),
+(7, 'Roberto Almeida', 'robertoalmeida@mundoviagens.com', '123456', @analista1, 2);
 
 INSERT INTO preferencias_usuario
 (idUsuario, temaClaro, evolucaoDemanda, mercadosDestaque, participacaoMercados, sazonalidadeTuristica, preferenciaTransporte, distribuicaoGeografica)
