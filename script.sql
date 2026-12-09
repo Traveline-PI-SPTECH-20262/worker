@@ -252,20 +252,22 @@ INSERT INTO usuario
 VALUES
 (1, 'Guilherme Silva', 'guilherme@travelineturismo.com', '123456', @administrador1, 1),
 (2, 'Ana Souza', 'ana@travelineturismo.com', '123456', @analista1, 1),
-(3, 'Guilherme Domingues', 'guilhermesdomingues31@gmail.com', '123456', @gerente2, 2),
-(4, 'Gabriel Ortiz', 'biel.marsura@gmail.com', '123456', @gerente2, 2),
-(5, 'Mariana Costa', 'mariana@globaltravel.com', '123456', @analista2, 2),
-(6, 'Pedro Santos', 'pedro@mundoviagens.com', '123456', @administrador3, 3),
-(7, 'Roberto Almeida', 'robertoalmeida@mundoviagens.com', '123456', @analista1, 2);
+(3, 'Carlos Oliveira', 'carlos@globaltravel.com', '123456', @gerente2, 2),
+(4, 'Mariana Costa', 'mariana@globaltravel.com', '123456', @analista2, 2),
+(5, 'Pedro Santos', 'pedro@mundoviagens.com', '123456', @administrador3, 3),
+(6, 'Guilherme Domingues', 'guilhermesdomingues@gmail.com', '123456', @gerente2, 2);
 
 INSERT INTO preferencias_usuario
-(idUsuario, temaClaro, evolucaoDemanda, mercadosDestaque, participacaoMercados, sazonalidadeTuristica, preferenciaTransporte, distribuicaoGeografica)
+(idUsuario, temaClaro, evolucaoDemanda, mercadosDestaque, participacaoMercados, sazonalidadeTuristica, preferenciaTransporte, distribuicaoGeografica, receberEmail)
 VALUES
-(1, 1, 1, 1, 1, 1, 1, 1),
-(2, 1, 1, 1, 1, 1, 1, 1),
-(3, 1, 1, 1, 1, 1, 1, 1),
-(4, 1, 1, 1, 1, 1, 1, 1),
-(5, 1, 1, 1, 1, 1, 1, 1);
+(1, 1, 1, 1, 1, 1, 1, 1, 1),
+(2, 1, 1, 1, 1, 1, 1, 1, 1),
+(3, 1, 1, 1, 1, 1, 1, 1, 1),
+(4, 1, 1, 1, 1, 1, 1, 1, 1),
+(5, 1, 1, 1, 1, 1, 1, 1, 1),
+(6, 1, 1, 1, 1, 1, 1, 1, 1);
+
+
 INSERT INTO permissao (idTela, idCargo)
 SELECT t.idTela, c.idCargo
 FROM cargo c
